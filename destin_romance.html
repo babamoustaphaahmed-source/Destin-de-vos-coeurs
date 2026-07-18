@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Destin Romantique 💌</title>
+<style>
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    text-align: center;
+    padding-top: 50px;
+    min-height: 100vh;
+  }
+ .box {
+    background: rgba(255,255,255,0.1);
+    padding: 35px;
+    border-radius: 25px;
+    width: 400px;
+    margin: auto;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3);
+  }
+  input, button {
+    width: 90%;
+    padding: 14px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+  }
+  input { background: rgba(255,255,255,0.2); color: white; }
+  input::placeholder { color: rgba(255,255,255,0.7); }
+  button { background: #fff; color: #764ba2; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  button:hover { transform: scale(1.05); }
+  #resultat { margin-top: 25px; font-size: 36px; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  #phrase { margin-top: 15px; font-size: 18px; font-style: italic; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>💌 Le Destin de Vos Cœurs</h1>
+  <input type="text" id="nom1" placeholder="Ton prénom, étoile">
+  <input type="text" id="nom2" placeholder="Son prénom, étoile">
+  <button onclick="calculerAmour()">Révéler le Destin</button>
+
+  <div id="resultat"></div>
+  <div id="phrase"></div>
+</div>
+
+<script>
+function calculerAmour() {
+  let n1 = document.getElementById("nom1").value.trim();
+  let n2 = document.getElementById("nom2").value.trim();
+  
+  if(n1 === "" || n2 === ""){
+    alert("Écrivez les deux prénoms, pour que les étoiles répondent ✨");
+    return;
+  }
+
+  let seed = n1.toLowerCase() + n2.toLowerCase();
+  let pourcentage = 0;
+  for(let i = 0; i < seed.length; i++){
+    pourcentage += seed.charCodeAt(i);
+  }
+  pourcentage = (pourcentage % 100) + 1;
+
+  // --- 100 PHRASES ROMANTIQUES : INCOMPATIBLE → ÂMES SŒURS ---
+  const phrases = [
+    "1%... Vos étoiles brillent dans deux ciels différents 🌌", "2%... Vos chemins s’éloignent, comme deux poèmes qui ne riment pas 📖", "3%... Le vent vous porte vers d’autres rivages 🍃", "4%... Vos cœurs parlent des langues que l’autre ne comprend pas 🌊", "5%... Vous êtes deux belles histoires, mais pas dans le même livre",
+    "6%... L’univers vous admire séparément, pas ensemble ✨", "7%... Vous êtes la rose et la mer : beaux, mais impossibles 🌹🌊", "8%... Vos destins se respectent... en gardant leurs distances 🕊️", "9%... Vous êtes le crépuscule et l’aube : jamais au même moment 🌅", "10%... Vos âmes se saluent, puis prennent des chemins opposés",
+    "11%... Vous êtes deux mélodies douces, mais pas en harmonie 🎶", "12%... Votre amour serait un beau rêve... éveillé ailleurs 💭", "13%... Vous êtes proches, mais séparés par un voile de soie 🥀", "14%... Vos cœurs se cherchent dans des constellations différentes", "15%... Vous êtes le poème que l’autre ne lira jamais",
+    "16%... Vos mains se frôlent dans des rêves impossibles 🤲", "17%... Vous êtes le parfum d’un jardin que l’on ne peut cueillir", "18%... Vos regards se croisent, sans jamais se poser", "19%... Vous êtes l’écho d’un amour qui ne trouve pas sa voix", "20%... Vos routes sont belles... mais ne se rejoignent pas",
+    "21%... Vous êtes le frisson d’un ‘et si...’ ✨", "22%... Vos âmes se reconnaissent, timidement", "23%... Vous êtes le murmure d’une possibilité", "24%... Vous êtes deux vagues qui se regardent", "25%... Vous êtes le début d’une phrase inachevée...",
+    "26%... Vous êtes la douceur d’une rencontre manquée", "27%... Vos cœurs dansent, chacun de leur côté", "28%... Vous êtes la promesse d’un sourire", "29%... Vous êtes le secret que l’on garde en soi", "30%... Vous êtes la lueur d’une amitié précieuse",
+    "31%... Vous êtes la chaleur d’une main tendue 🤝", "32%... Vos âmes s’apprivoisent, doucement", "33%... Vous êtes le commencement d’une belle complicité", "34%... Vous êtes le rayon de soleil après la pluie ☀️", "35%... Vous êtes le jardin secret de l’autre",
+    "36%... Vous êtes la confiance qui s’installe", "37%... Vos rires se répondent comme des échos", "38%... Vous êtes le confort d’une présence", "39%... Vous êtes la curiosité qui devient tendresse", "40%... Vous êtes le pont que vos cœurs commencent à bâtir",
+    "41%... Vous êtes la mélodie qui devient chanson 🎵", "42%... Vos âmes se cherchent, et se trouvent un peu", "43%... Vous êtes la confiance d’un secret partagé", "44%... Vous êtes le regard qui s’attarde", "45%... Vous êtes la douceur qui grandit",
+    "46%... Vous êtes le papillon dans le ventre 🦋", "47%... Vos cœurs s’écoutent, avec attention", "48%... Vous êtes la pensée qui revient", "49%... Vous êtes la proximité qui réchauffe", "50%... Vous êtes à la moitié du chemin. Et c’est beau",
+    "51%... Vos étoiles commencent à danser ensemble 💫", "52%... Vous êtes l’attirance qui ne se cache plus", "53%... Vos âmes s’appellent, plus fort", "54%... Vous êtes le manque qui a du goût", "55%... Vous êtes importants. Vraiment.",
+    "56%... Vous êtes le désir qui devient tendresse", "57%... Vos mains se cherchent", "58%... Vous êtes le refuge de l’autre", "59%... Vos cœurs se comprennent sans mots", "60%... Vous êtes l’harmonie que l’on espérait",
+    "61%... Vous êtes l’amour qui ose dire son nom ❤️", "62%... Vos âmes battent au même rythme", "63%... Vous êtes la fusion de deux univers", "64%... Vous êtes la beauté d’un ‘nous’", "65%... Vous êtes l’adoration dans les petits gestes",
+    "66%... Vous êtes la complicité qui fait vibrer", "67%... Vos corps se souviennent l’un de l’autre", "68%... Vous êtes l’évidence qui s’impose", "69%... Vos regards sont des promesses", "70%... Vous êtes faits l’un pour l’autre, ici et maintenant",
+    "71%... Vos cœurs signent un pacte de douceur 💍", "72%... Vous êtes l’évidence écrite dans les étoiles", "73%... Vous êtes la lumière l’un pour l’autre", "74%... Vos âmes se sont reconnues depuis toujours", "75%... Vous êtes le trésor que l’on protège",
+    "76%... Vous êtes la beauté que l’on célèbre", "77%... Vous êtes la force à deux", "78%... Vous êtes la plus belle des histoires", "79%... Vous êtes l’amour qui ne se discute pas", "80%... Vous êtes l’exception, la règle du cœur",
+    "81%... Vos âmes sont nouées pour la vie 🫂", "82%... Vous êtes une seule âme en deux corps", "83%... Le destin vous a choisis, l’un pour l’autre", "84%... Vos étoiles sont liées depuis la naissance des temps", "85%... Vous êtes la perfection l’un pour l’autre",
+    "86%... Vous êtes l’amour authentique, celui des légendes", "87%... Vous êtes la grâce tombée du ciel", "88%... Votre amour traverse les vies", "89%... Vous êtes le mythe que l’on raconte aux enfants", "90%... Vous êtes irremplaçables. Uniques.",
+    "91%... Vous êtes l’un pour l’autre. C’est écrit 👑", "92%... Vous êtes l’amour d’une vie, et de toutes les autres", "93%... Votre flamme ne s’éteindra jamais 🔥", "94%... Vous êtes l’infini dans un regard", "95%... Vous êtes âmes sœurs, reconnues par l’univers",
+    "96%... Vous êtes le destin qui s’accomplit ✨", "97%... Vous êtes l’amour absolu, sans condition", "98%... Vous êtes la perfection incarnée", "99%... Vous êtes l’unique, l’irremplaçable", "100%... Vos âmes se sont trouvées. Pour l’éternité. ❤️‍🔥"
+  ];
+
+  document.getElementById("resultat").innerHTML = `${n1} & ${n2} : ${pourcentage}% ❤️`;
+  document.getElementById("phrase").innerHTML = phrases[pourcentage - 1]; 
+}
+</script>
+
+</body>
+</html>
